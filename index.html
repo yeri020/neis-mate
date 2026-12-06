@@ -1,25 +1,800 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEIS Mate ♡ | 나이스 업무 도우미</title>
+
 <style>
-:root{--ink:#54435f;--muted:#776681;--purple:#7752a8;--line:#e9dff0;--paper:#fffaf5}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at top left,#eee4ff,transparent 46%),var(--paper);font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;font-size:14px}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #7752a8;outline-offset:3px}.wrap{max-width:1240px;margin:auto;padding:24px}.top{display:flex;align-items:center;gap:13px;margin-bottom:20px}.logo{background:#e8dafa;border-radius:16px;width:45px;height:45px;display:grid;place-items:center;font-size:26px}.brand{font-size:22px;font-weight:850;letter-spacing:-1px}.sub{font-size:12px;color:var(--muted);margin-top:3px}.tag{margin-left:auto;font-size:12px;border:1px solid var(--line);padding:8px 12px;border-radius:50px;background:white;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(270px,350px) minmax(0,1fr);gap:20px;align-items:start}.sidebar,.chat{min-width:0}.hero{background:#eee4fc;border-radius:26px;padding:16px 18px 23px;text-align:center;position:relative;overflow:hidden}.hero svg{display:block;width:154px;height:139px;margin:0 auto 4px}.hero h1{font-size:21px;letter-spacing:-1px;margin:7px 0 8px}.hero p{margin:0;font-size:13px;color:#6e5787;line-height:1.65}.sectiontitle{font-size:13px;font-weight:800;margin:19px 3px 10px;color:#735d86}.cards{display:grid;grid-template-columns:1fr 1fr;gap:9px}.card{border:1px solid transparent;background:var(--bg);border-radius:17px;text-align:left;padding:12px 10px;min-height:96px;color:var(--ink);transition:transform .15s,border-color .15s}.card:hover{transform:translateY(-2px);border-color:#b7a1d2}.card:last-child{grid-column:1/-1;min-height:72px}.card .emoji{display:inline-grid;place-items:center;border-radius:10px;background:#ffffffb5;width:31px;height:31px;font-size:18px;margin-bottom:5px}.card strong{display:block;font-size:13px;letter-spacing:-.35px}.card small{display:block;margin-top:5px;color:#716578;font-size:11px;line-height:1.4}.notice{margin:13px 0 0;padding:11px 12px;border-radius:13px;background:#fff;border:1px solid var(--line);font-size:11px;line-height:1.7;color:#6b5e75}.chat{background:white;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 10px 36px #80628e10;display:flex;flex-direction:column;min-height:700px}.chathead{display:flex;align-items:center;gap:9px;padding:16px 19px;border-bottom:1px solid var(--line)}.dot{width:10px;height:10px;background:#b69adf;border-radius:50%}.chathead strong{font-size:15px}.chathead small{margin-left:auto;color:var(--muted);font-size:11px}.chatbody{position:relative;flex:1;min-height:600px;display:flex;flex-direction:column}.chatbody iframe{border:0;display:block;width:100%;flex:1;min-height:600px;background:white}.pre{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;min-height:600px;background:linear-gradient(160deg,#fff,#faf6ff)}.pre h2{font-size:22px;margin:12px 0 6px}.pre p{max-width:390px;color:var(--muted);line-height:1.7}.start{border:0;background:#7955a8;color:white;border-radius:14px;padding:13px 23px;font-weight:700;margin-top:10px}.pre .big{font-size:40px}.draft{background:#f7f1ff;border-bottom:1px solid var(--line);padding:12px 15px;display:none;gap:8px;align-items:center;flex-wrap:wrap}.draft.visible{display:flex}.draft textarea{flex:1;min-width:150px;min-height:52px;resize:vertical;border:1px solid #d9c9ed;border-radius:10px;padding:9px;color:var(--ink);font:inherit}.draft button{border:0;background:#7955a8;color:white;border-radius:9px;padding:10px 12px}.draft .hint{flex-basis:100%;font-size:11px;color:var(--muted)}.foot{padding:10px 16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.5}.bottom{text-align:center;color:var(--muted);font-size:11px;margin:20px 0 0}.spark{animation:bob 3s ease-in-out infinite;transform-origin:center}@keyframes bob{50%{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}@media(max-width:760px){.wrap{padding:12px}.layout{grid-template-columns:1fr;gap:14px}.top{margin-bottom:12px}.tag{display:none}.hero{padding:12px}.hero svg{width:115px;height:104px}.hero h1{font-size:19px}.cards{grid-template-columns:repeat(2,1fr)}.chat{min-height:620px}.chatbody,.chatbody iframe,.pre{min-height:540px}.chathead{padding:12px}.bottom{margin-top:12px}}
+:root {
+  --ink: #54435f;
+  --muted: #776681;
+  --purple: #7752a8;
+  --line: #e9dff0;
+  --paper: #fffaf5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: radial-gradient(ellipse at top left, #eee4ff, transparent 46%), var(--paper);
+  font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  font-size: 14px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #7752a8;
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: 1240px;
+  margin: auto;
+  padding: 24px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.logo {
+  background: #e8dafa;
+  border-radius: 16px;
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -1px;
+}
+
+.sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.tag {
+  margin-left: auto;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 50px;
+  background: white;
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(270px,350px) minmax(0,1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.sidebar, .chat {
+  min-width: 0;
+}
+
+.hero {
+  background: #eee4fc;
+  border-radius: 26px;
+  padding: 16px 18px 23px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero svg {
+  display: block;
+  width: 154px;
+  height: 139px;
+  margin: 0 auto 4px;
+}
+
+.hero h1 {
+  font-size: 21px;
+  letter-spacing: -1px;
+  margin: 7px 0 8px;
+}
+
+.hero p {
+  margin: 0;
+  font-size: 13px;
+  color: #6e5787;
+  line-height: 1.65;
+}
+
+.sectiontitle {
+  font-size: 13px;
+  font-weight: 800;
+  margin: 19px 3px 10px;
+  color: #735d86;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.card {
+  border: 1px solid transparent;
+  background: var(--bg);
+  border-radius: 17px;
+  text-align: left;
+  padding: 12px 10px;
+  min-height: 96px;
+  color: var(--ink);
+  transition: transform .15s, border-color .15s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: #b7a1d2;
+}
+
+.card:last-child {
+  grid-column: 1/-1;
+  min-height: 72px;
+}
+
+.card .emoji {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #ffffffb5;
+  width: 31px;
+  height: 31px;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.card strong {
+  display: block;
+  font-size: 13px;
+  letter-spacing: -.35px;
+}
+
+.card small {
+  display: block;
+  margin-top: 5px;
+  color: #716578;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.notice {
+  margin: 13px 0 0;
+  padding: 11px 12px;
+  border-radius: 13px;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  line-height: 1.7;
+  color: #6b5e75;
+}
+
+.chat {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 36px #80628e10;
+  display: flex;
+  flex-direction: column;
+  min-height: 700px;
+}
+
+.chathead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 19px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #b69adf;
+  border-radius: 50%;
+}
+
+.chathead strong {
+  font-size: 15px;
+}
+
+.chathead small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.chatbody {
+  position: relative;
+  flex: 1;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chatbody iframe {
+  border: 0;
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 600px;
+  background: white;
+}
+
+.pre {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+  min-height: 600px;
+  background: linear-gradient(160deg,#fff,#faf6ff);
+}
+
+.pre h2 {
+  font-size: 22px;
+  margin: 12px 0 6px;
+}
+
+.pre p {
+  max-width: 390px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.start {
+  border: 0;
+  background: #7955a8;
+  color: white;
+  border-radius: 14px;
+  padding: 13px 23px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.pre .big {
+  font-size: 40px;
+}
+
+.draft {
+  background: #f7f1ff;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 15px;
+  display: none;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.draft.visible {
+  display: flex;
+}
+
+.draft textarea {
+  flex: 1;
+  min-width: 150px;
+  min-height: 52px;
+  resize: vertical;
+  border: 1px solid #d9c9ed;
+  border-radius: 10px;
+  padding: 9px;
+  color: var(--ink);
+  font: inherit;
+}
+
+.draft button {
+  border: 0;
+  background: #7955a8;
+  color: white;
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+
+.draft .hint {
+  flex-basis: 100%;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.foot {
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.bottom {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin: 20px 0 0;
+}
+
+/* 토끼 캐릭터 애니메이션 */
+
+.spark {
+  animation: bob 3s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-4px); }
+}
+
+/* 초기 채팅 화면 로딩 */
+
+.connection-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  background: #f7f1ff;
+  color: #6e518c;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.connection-note[hidden] {
+  display: none;
+}
+
+.loading-dots {
+  display: inline-flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.loading-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a389ca;
+  animation: loadingPulse 1.2s ease-in-out infinite;
+}
+
+.loading-dots i:nth-child(2) {
+  animation-delay: .16s;
+}
+
+.loading-dots i:nth-child(3) {
+  animation-delay: .32s;
+}
+
+@keyframes loadingPulse {
+  0%,80%,100% {
+    opacity: .4;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.wait-note {
+  padding: 10px 16px;
+  background: #fffaf5;
+  color: #735d86;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.wait-note strong {
+  color: #684b92;
+}
+
+.wait-note a {
+  color: #684b92;
+  text-decoration: underline;
+}
+
+/* 모바일 최적화 */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .wrap { padding: 12px; }
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .top { margin-bottom: 12px; }
+  .tag { display: none; }
+  .hero { padding: 12px; }
+  .hero svg {
+    width: 115px;
+    height: 104px;
+  }
+  .hero h1 { font-size: 19px; }
+  .cards {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .chat { min-height: 620px; }
+  .chatbody,
+  .chatbody iframe,
+  .pre {
+    min-height: 540px;
+  }
+  .chathead { padding: 12px; }
+  .bottom { margin-top: 12px; }
+}
 </style>
 </head>
-<body><main class="wrap">
-<header class="top"><div class="logo" aria-hidden="true">🐰</div><div><div class="brand">NEIS Mate ♡</div><div class="sub">선생님을 위한 작은 업무 도우미</div></div><div class="tag">✦ 교직원 업무 지원</div></header>
-<div class="layout"><aside class="sidebar">
-<section class="hero"><svg class="spark" viewBox="0 0 170 150" aria-hidden="true"><ellipse cx="85" cy="140" rx="48" ry="6" fill="#d9c9ee"/><g fill="#fffcf8" stroke="#b09acd" stroke-width="2"><rect x="46" y="6" width="26" height="65" rx="13" transform="rotate(-13 59 38)"/><rect x="98" y="6" width="26" height="65" rx="13" transform="rotate(13 111 38)"/></g><g fill="#f4bfd6"><rect x="53" y="17" width="12" height="37" rx="6" transform="rotate(-13 59 38)"/><rect x="105" y="17" width="12" height="37" rx="6" transform="rotate(13 111 38)"/></g><rect x="53" y="110" width="64" height="28" rx="14" fill="#d9c4f3" stroke="#b09acd" stroke-width="2"/><rect x="22" y="49" width="126" height="77" rx="36" fill="#fffcf8" stroke="#b09acd" stroke-width="2"/><rect x="33" y="62" width="104" height="51" rx="24" fill="#e8daf9"/><g fill="#64507d"><ellipse cx="63" cy="83" rx="5" ry="7"/><ellipse cx="107" cy="83" rx="5" ry="7"/></g><g fill="#f2afca"><ellipse cx="50" cy="96" rx="8" ry="4"/><ellipse cx="120" cy="96" rx="8" ry="4"/></g><path d="M78 96Q85 105 92 96" fill="none" stroke="#64507d" stroke-width="2.5" stroke-linecap="round"/><path d="M85 129C78 120 70 130 85 137C100 130 92 120 85 129" fill="#eea8c8"/><path d="M20 23l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z M149 26l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#edc477"/></svg><h1>선생님, 오늘도 수고 많으세요!</h1><p>어렵고 복잡한 나이스 업무,<br>메이트와 함께 하나씩 해결해요 ♡</p></section>
-<div class="sectiontitle">✦ 어떤 업무를 도와드릴까요?</div><div style="font-size:11px;color:var(--muted);margin:0 3px 8px">업무 선택 → 질문 복사 → 채팅창에 붙여넣기</div><div class="cards" id="cards"></div>
-<div class="notice">🔒 학생·교직원 개인정보, 인증서, 비밀번호 및 학교 비공개 자료를 입력하지 마세요. 답변은 공식 자료와 대조한 후 활용해 주세요.</div></aside>
-<section class="chat" id="chat"><header class="chathead"><span class="dot"></span><strong>메이트와 대화하기</strong><small>Copilot Studio 웹 채팅</small></header><div class="draft" id="draft"><textarea id="prompt" aria-label="추천 질문"></textarea><button id="copy">질문 복사</button><div class="hint" id="hint" role="status">복사한 질문을 채팅창에 붙여넣어 전송해 주세요.</div></div><div class="chatbody" id="chatbody"><div class="pre" id="pre"><div class="big" aria-hidden="true">💌</div><h2>무엇이든 물어보세요!</h2><p>나이스 업무 메뉴 경로부터 안내문, 정보공시, 일정 관리까지. 아래 버튼으로 챗봇을 연결하거나 왼쪽에서 추천 질문을 골라보세요.</p><button class="start" id="start">메이트와 대화 시작 ♡</button></div></div><footer class="foot">답변이 늦어질 수 있습니다. 같은 질문을 반복 전송하지 마세요. 현재 파일 첨부는 비활성화되어 있으며 다운로드는 서비스 환경에 따라 달라질 수 있습니다.</footer></section>
-</div><footer class="bottom">Made for Teachers ♡ NEIS Mate · 공식 나이스 시스템이 아닌 업무 지원 도우미</footer></main>
+
+<body>
+
+<main class="wrap">
+
+<header class="top">
+  <div class="logo" aria-hidden="true">🐰</div>
+  <div>
+    <div class="brand">NEIS Mate ♡</div>
+    <div class="sub">선생님을 위한 작은 업무 도우미</div>
+  </div>
+  <div class="tag">✦ 교직원 업무 지원</div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<section class="hero">
+
+<svg class="spark" viewBox="0 0 170 150" aria-hidden="true">
+
+  <ellipse cx="85" cy="140" rx="48" ry="6" fill="#d9c9ee"/>
+
+  <g fill="#fffcf8" stroke="#b09acd" stroke-width="2">
+    <rect x="46" y="6" width="26" height="65" rx="13"
+      transform="rotate(-13 59 38)"/>
+    <rect x="98" y="6" width="26" height="65" rx="13"
+      transform="rotate(13 111 38)"/>
+  </g>
+
+  <g fill="#f4bfd6">
+    <rect x="53" y="17" width="12" height="37" rx="6"
+      transform="rotate(-13 59 38)"/>
+    <rect x="105" y="17" width="12" height="37" rx="6"
+      transform="rotate(13 111 38)"/>
+  </g>
+
+  <rect x="53" y="110" width="64" height="28" rx="14"
+    fill="#d9c4f3" stroke="#b09acd" stroke-width="2"/>
+
+  <rect x="22" y="49" width="126" height="77" rx="36"
+    fill="#fffcf8" stroke="#b09acd" stroke-width="2"/>
+
+  <rect x="33" y="62" width="104" height="51" rx="24"
+    fill="#e8daf9"/>
+
+  <g fill="#64507d">
+    <ellipse cx="63" cy="83" rx="5" ry="7"/>
+    <ellipse cx="107" cy="83" rx="5" ry="7"/>
+  </g>
+
+  <g fill="#f2afca">
+    <ellipse cx="50" cy="96" rx="8" ry="4"/>
+    <ellipse cx="120" cy="96" rx="8" ry="4"/>
+  </g>
+
+  <path d="M78 96Q85 105 92 96"
+    fill="none" stroke="#64507d" stroke-width="2.5"
+    stroke-linecap="round"/>
+
+  <path d="M85 129C78 120 70 130 85 137C100 130 92 120 85 129"
+    fill="#eea8c8"/>
+
+  <path d="M20 23l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z
+           M149 26l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"
+    fill="#edc477"/>
+
+</svg>
+
+<h1>선생님, 오늘도 수고 많으세요!</h1>
+
+<p>
+  어렵고 복잡한 나이스 업무,<br>
+  메이트와 함께 하나씩 해결해요 ♡
+</p>
+
+</section>
+
+<div class="sectiontitle">
+  ✦ 어떤 업무를 도와드릴까요?
+</div>
+
+<div style="font-size:11px;color:var(--muted);margin:0 3px 8px">
+  업무 선택 → 질문 복사 → 채팅창에 붙여넣기
+</div>
+
+<div class="cards" id="cards"></div>
+
+<div class="notice">
+  🔒 학생·교직원 개인정보, 인증서, 비밀번호 및 학교 비공개 자료를 입력하지 마세요.
+  답변은 공식 자료와 대조한 후 활용해 주세요.
+</div>
+
+</aside>
+
+<section class="chat" id="chat">
+
+<header class="chathead">
+  <span class="dot"></span>
+  <strong>메이트와 대화하기</strong>
+  <small>Copilot Studio 웹 채팅</small>
+</header>
+
+<div class="connection-note" id="connectionNote" role="status" hidden>
+  <span aria-hidden="true">🐰</span>
+  <span>메이트의 채팅 화면을 불러오는 중입니다...</span>
+  <span class="loading-dots" aria-hidden="true">
+    <i></i><i></i><i></i>
+  </span>
+</div>
+
+<div class="wait-note">
+  <strong>🐰 메이트의 답변 안내</strong> ·
+  질문을 보낸 뒤 답변이 늦어지면 자료를 확인하는 중일 수 있어요.
+  같은 질문을 반복 전송하지 마세요.
+</div>
+
+<div class="draft" id="draft">
+  <textarea id="prompt" aria-label="추천 질문"></textarea>
+  <button id="copy">질문 복사</button>
+  <div class="hint" id="hint" role="status">
+    복사한 질문을 채팅창에 붙여넣어 전송해 주세요.
+  </div>
+</div>
+
+<div class="chatbody" id="chatbody">
+
+  <div class="pre" id="pre">
+
+    <div class="big" aria-hidden="true">💌</div>
+
+    <h2>무엇이든 물어보세요!</h2>
+
+    <p>
+      나이스 업무 메뉴 경로부터 안내문, 정보공시, 일정 관리까지.
+      아래 버튼으로 챗봇을 연결하거나 왼쪽에서 추천 질문을 골라보세요.
+    </p>
+
+    <button class="start" id="start">
+      메이트와 대화 시작 ♡
+    </button>
+
+  </div>
+
+</div>
+
+<footer class="foot">
+  답변이 늦어질 수 있습니다. 같은 질문을 반복 전송하지 마세요.
+  파일 첨부는 지원되는 채널에서만 이용할 수 있습니다.
+  개인정보 및 학교 비공개 자료는 첨부하지 마세요.
+  파일 다운로드도 서비스 환경에 따라 달라질 수 있습니다.
+</footer>
+
+</section>
+</div>
+
+<footer class="bottom">
+  Made for Teachers ♡ NEIS Mate · 공식 나이스 시스템이 아닌 업무 지원 도우미
+</footer>
+
+</main>
+
 <script>
-const embedURL='https://copilotstudio.microsoft.com/environments/Default-9ef36566-f756-4f11-9c5f-307c10f409f9/bots/cre46_neismate_cOCL2U/webchat?__version__=2&enableFileAttachment=false&cliAgent=true';
-const cards=[["📚","규정·지침 안내","공식 지침과 업무 근거","#f0e7fc","나이스 관련 규정과 지침을 확인하고 싶어. 어떤 업무인지 먼저 물어봐 줘."],["📋","공문 분석","공문 처리·정보공시","#e1f1e7","나이스 관련 공문을 분석하고 처리하고 싶어. 필요한 자료와 지원 내용을 안내해 줘."],["🎨","안내자료 제작","공지·매뉴얼·PPT","#fce5ec","교직원에게 배포할 나이스 안내자료를 만들고 싶어. 주제와 자료 형식을 물어봐 줘."],["🗓️","업무 일정 및 계획","앞으로 할 업무와 준비","#fff0de","앞으로 처리해야 할 나이스 업무 일정과 사전 준비 사항을 안내해 줘."],["🛠️","오류 해결","인증서·권한·시스템 오류","#eae4f7","나이스에서 오류가 발생했어. 오류 해결에 필요한 정보를 물어봐 줘."],["🔑","업무 처리 안내","메뉴 경로와 처리 방법","#fff0d9","나이스 업무 처리 방법을 알고 싶어. 어떤 업무가 궁금한지 먼저 물어봐 줘."],["📝","업무 기록 및 인수인계","처리 기록·관리대장","#e3ecfc","지금까지 처리한 나이스 업무를 기록하고 관리대장 및 인수인계 자료로 정리하고 싶어."]];
-const container=document.getElementById('cards'), promptBox=document.getElementById('prompt'), hint=document.getElementById('hint');
-function start(){if(document.getElementById('agent'))return;const frame=document.createElement('iframe');frame.id='agent';frame.title='NEIS Mate Copilot Studio 채팅';frame.src=embedURL;document.getElementById('pre').replaceWith(frame);}
-for(const [emoji,title,desc,bg,question] of cards){const b=document.createElement('button');b.type='button';b.className='card';b.style.setProperty('--bg',bg);const e=document.createElement('span');e.className='emoji';e.textContent=emoji;const s=document.createElement('strong');s.textContent=title;const d=document.createElement('small');d.textContent=desc;b.append(e,s,d);b.addEventListener('click',()=>{promptBox.value=question;hint.textContent='복사한 질문을 채팅창에 붙여넣어 전송해 주세요.';document.getElementById('draft').classList.add('visible');start();document.getElementById('chat').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});container.append(b);}
-document.getElementById('start').addEventListener('click',start);start();document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(promptBox.value);hint.textContent='복사했어요! 채팅창에 붙여넣어 주세요.';}catch{promptBox.focus();promptBox.select();hint.textContent='질문을 선택했어요. Ctrl+C 또는 복사 메뉴를 사용해 주세요.';}});
-</script></body></html>
+
+/* Copilot Studio 연결 주소 */
+
+const embedURL =
+  'https://copilotstudio.microsoft.com/environments/Default-9ef36566-f756-4f11-9c5f-307c10f409f9/bots/cre46_neismate_cOCL2U/webchat?__version__=2&enableFileAttachment=true&cliAgent=true';
+
+/* 추천 프롬프트 7개 */
+
+const cards = [
+
+  [
+    "📚",
+    "규정·지침 안내",
+    "공식 지침과 업무 근거",
+    "#f0e7fc",
+    "나이스 관련 규정과 지침을 확인하고 싶어. 어떤 업무인지 먼저 물어봐 줘."
+  ],
+
+  [
+    "📋",
+    "공문 분석",
+    "공문 처리·정보공시",
+    "#e1f1e7",
+    "나이스 관련 공문을 분석하고 처리하고 싶어. 필요한 자료와 지원 내용을 안내해 줘."
+  ],
+
+  [
+    "🎨",
+    "안내자료 제작",
+    "공지·매뉴얼·PPT",
+    "#fce5ec",
+    "교직원에게 배포할 나이스 안내자료를 만들고 싶어. 주제와 자료 형식을 물어봐 줘."
+  ],
+
+  [
+    "🗓️",
+    "업무 일정 및 계획",
+    "앞으로 할 업무와 준비",
+    "#fff0de",
+    "앞으로 처리해야 할 나이스 업무 일정과 사전 준비 사항을 안내해 줘."
+  ],
+
+  [
+    "🛠️",
+    "오류 해결",
+    "인증서·권한·시스템 오류",
+    "#eae4f7",
+    "나이스에서 오류가 발생했어. 오류 해결에 필요한 정보를 물어봐 줘."
+  ],
+
+  [
+    "🔑",
+    "업무 처리 안내",
+    "메뉴 경로와 처리 방법",
+    "#fff0d9",
+    "나이스 업무 처리 방법을 알고 싶어. 어떤 업무가 궁금한지 먼저 물어봐 줘."
+  ],
+
+  [
+    "📝",
+    "업무 기록 및 인수인계",
+    "처리 기록·관리대장",
+    "#e3ecfc",
+    "지금까지 처리한 나이스 업무를 기록하고 관리대장 및 인수인계 자료로 정리하고 싶어."
+  ]
+
+];
+
+const container = document.getElementById('cards');
+const promptBox = document.getElementById('prompt');
+const hint = document.getElementById('hint');
+
+/* 챗봇 연결 */
+
+function start() {
+
+  if (document.getElementById('agent')) return;
+
+  const note = document.getElementById('connectionNote');
+  const frame = document.createElement('iframe');
+
+  frame.id = 'agent';
+  frame.title = 'NEIS Mate Copilot Studio 채팅';
+
+  note.hidden = false;
+
+  const timeout = setTimeout(() => {
+    note.querySelector('span:nth-child(2)').textContent =
+      '채팅 화면 연결이 지연되고 있어요. 화면이 열리지 않으면 페이지를 새로고침해 주세요.';
+  }, 20000);
+
+  frame.addEventListener('load', () => {
+    clearTimeout(timeout);
+    note.hidden = true;
+  }, { once: true });
+
+  frame.src = embedURL;
+
+  document.getElementById('pre').replaceWith(frame);
+
+}
+
+/* 추천 질문 버튼 생성 */
+
+for (const [emoji, title, desc, bg, question] of cards) {
+
+  const b = document.createElement('button');
+
+  b.type = 'button';
+  b.className = 'card';
+  b.style.setProperty('--bg', bg);
+
+  const e = document.createElement('span');
+  e.className = 'emoji';
+  e.textContent = emoji;
+
+  const s = document.createElement('strong');
+  s.textContent = title;
+
+  const d = document.createElement('small');
+  d.textContent = desc;
+
+  b.append(e, s, d);
+
+  b.addEventListener('click', () => {
+
+    promptBox.value = question;
+
+    hint.textContent =
+      '복사한 질문을 채팅창에 붙여넣어 전송해 주세요.';
+
+    document.getElementById('draft').classList.add('visible');
+
+    start();
+
+    document.getElementById('chat').scrollIntoView({
+      block: 'start',
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth'
+    });
+
+  });
+
+  container.append(b);
+
+}
+
+/* 자동 챗봇 연결 */
+
+document.getElementById('start').addEventListener('click', start);
+
+start();
+
+/* 추천 질문 복사 기능 */
+
+document.getElementById('copy').addEventListener('click', async () => {
+
+  try {
+
+    await navigator.clipboard.writeText(promptBox.value);
+
+    hint.textContent =
+      '복사했어요! 채팅창에 붙여넣어 주세요.';
+
+  } catch {
+
+    promptBox.focus();
+    promptBox.select();
+
+    hint.textContent =
+      '질문을 선택했어요. Ctrl+C 또는 복사 메뉴를 사용해 주세요.';
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
